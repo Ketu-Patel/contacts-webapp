@@ -1,0 +1,4 @@
+pydantic[email]
+fastapi
+uvicorn
+pydantic

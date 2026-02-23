@@ -1,0 +1,494 @@
+/* =======================
+   Base Styles
+======================= */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f7f7f7;
+  margin: 0;
+  color: #222;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* =======================
+   Sidebar
+======================= */
+.sidebar {
+  width: 300px;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.sidebar-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.sidebar-search {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* =======================
+   Buttons
+======================= */
+.add-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.add-btn:hover {
+  background: #0056b3;
+}
+
+.dark-toggle {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  margin-left: 0.5rem;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+}
+
+/* =======================
+   Contact List
+======================= */
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.contact-list li {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.contact-list li.selected {
+  background: #e6f0ff;
+  font-weight: bold;
+}
+
+.contact-list li:hover:not(.selected) {
+  background: #eaf3ff;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  background: #007bff;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px #0001;
+}
+
+.contact-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =======================
+   Main Content & Form
+======================= */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background: #fafbfc;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+#contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-group label {
+  font-weight: 500;
+}
+
+.required {
+  color: #d00;
+}
+
+input[type="text"], input[type="email"] {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.error {
+  color: #d00;
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+/* =======================
+   Emails
+======================= */
+#emails-section {
+  margin-bottom: 8px;
+}
+
+.email-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  background: #f9f9f9;
+  border-radius: 4px;
+  padding: 0.2rem 0.3rem;
+  cursor: grab;
+  position: relative;
+}
+
+.email-row.dragging {
+  opacity: 0.5;
+}
+
+.email-row.drag-over {
+  background: #e6f0ff;
+}
+
+.email-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d0d0;
+  font-size: 1rem;
+}
+
+.drag-handle {
+  cursor: grab;
+  font-size: 1.2rem;
+  margin-left: 0.2rem;
+  color: #888;
+  user-select: none;
+}
+
+.add-email-btn {
+  margin-top: 0.5rem;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.add-email-btn:hover {
+  background: #0056b3;
+}
+
+.remove-email-btn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.remove-email-btn:hover {
+  background: #b71c1c;
+}
+
+/* =======================
+   Form Buttons
+======================= */
+.footer-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-btn:hover {
+  background: #b71c1c;
+}
+
+.cancel-btn {
+  background: #ccc;
+  color: #333;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #888;
+}
+
+.save-btn.primary {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-btn.primary:disabled {
+  background: #b3d1ff;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.save-btn.primary:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+/* =======================
+   Pagination
+======================= */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.pagination-controls button {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.2rem 0.7rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pagination-controls button.active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+.pagination-controls button:disabled {
+  background: #eee;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* =======================
+   Empty States
+======================= */
+.empty-state {
+  color: #888;
+  text-align: center;
+  margin: 2rem 1rem;
+}
+
+/* =======================
+   Dark Mode
+======================= */
+body.dark {
+  background: #181a1b;
+  color: #e0e0e0;
+}
+
+body.dark .container {
+  background: #23272a;
+}
+
+body.dark .sidebar {
+  background: #23272a;
+  border-right: 1px solid #333;
+}
+
+body.dark .sidebar-header,
+body.dark .sidebar-search {
+  border-bottom: 1px solid #333;
+}
+
+body.dark .contact-list li {
+  background: #23272a;
+  border-bottom: 1px solid #222;
+  color: #e0e0e0;
+}
+
+body.dark .contact-list li.selected {
+  background: #2c3e50;
+  color: #fff;
+}
+
+body.dark .main-content {
+  background: #181a1b;
+}
+
+body.dark input[type="text"],
+body.dark input[type="email"] {
+  background: #23272a;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+body.dark .add-btn,
+body.dark .add-email-btn,
+body.dark .save-btn.primary {
+  background: #0056b3;
+}
+
+body.dark .add-btn:hover,
+body.dark .add-email-btn:hover,
+body.dark .save-btn.primary:hover:not(:disabled) {
+  background: #007bff;
+}
+
+body.dark .delete-btn {
+  background: #b71c1c;
+}
+
+body.dark .delete-btn:hover {
+  background: #e74c3c;
+}
+
+body.dark .cancel-btn {
+  background: #444;
+  color: #eee;
+}
+
+body.dark .cancel-btn:hover {
+  background: #888;
+}
+
+body.dark .avatar {
+  background: #0056b3;
+}
+
+body.dark .pagination-controls button {
+  background: #23272a;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+body.dark .pagination-controls button.active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+body.dark .pagination-controls button:disabled {
+  background: #222;
+  color: #888;
+}
+
+body.dark .email-row {
+  background: #23272a;
+}
+
+body.dark .email-row.drag-over {
+  background: #2c3e50;
+}
+
+body.dark .error {
+  color: #ffb3b3;
+}
+
+body.dark .empty-state {
+  color: #aaa;
+}
+
+/* =======================
+   Responsive
+======================= */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+}

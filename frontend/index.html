@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacts Web App</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Contacts</span>
+          <button id="add-contact-btn" class="add-btn" title="Add Contact">+</button>
+          <button id="dark-mode-toggle" class="dark-toggle" title="Toggle dark mode">🌙</button>
+        </div>
+
+        <div class="sidebar-search">
+          <input type="text" id="search-input" placeholder="Search contacts..." autocomplete="off" />
+        </div>
+
+        <ul id="contact-list" class="contact-list"></ul>
+
+        <div id="pagination-controls" class="pagination-controls"></div>
+
+        <div id="sidebar-empty" class="empty-state" style="display:none;">
+          No contacts yet. Click + to create one.
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <form id="contact-form" autocomplete="off" style="display:none;">
+          <!-- First Name -->
+          <div class="form-group">
+            <label for="first-name">First Name <span class="required">*</span></label>
+            <input type="text" id="first-name" name="first_name" required />
+            <div class="error" id="first-name-error"></div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="form-group">
+            <label for="last-name">Last Name <span class="required">*</span></label>
+            <input type="text" id="last-name" name="last_name" required />
+            <div class="error" id="last-name-error"></div>
+          </div>
+
+          <!-- Emails -->
+          <div class="form-group">
+            <label>Emails <span class="required">*</span></label>
+            <div id="emails-section">
+              <!-- Email inputs will be added here -->
+            </div>
+            <button type="button" id="add-email-btn" class="add-email-btn">Add Email</button>
+            <div class="error" id="emails-error"></div>
+          </div>
+
+          <!-- Footer Buttons -->
+          <div class="footer-buttons">
+            <button type="button" id="delete-btn" class="delete-btn">Delete</button>
+            <button type="button" id="cancel-btn" class="cancel-btn">Cancel</button>
+            <button type="submit" id="save-btn" class="save-btn primary">Save</button>
+          </div>
+        </form>
+
+        <div id="main-empty" class="empty-state">
+          Select a contact or create a new one.
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Only load ui.js as a module -->
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
